@@ -6,15 +6,20 @@ import {
 } from "lucide-react";
 import { Clouds, Eyebrow, Pill } from "./primitives";
 import { cn } from "@/lib/utils";
-import brandLogo from "@/assets/brand-logo.webp";
 import mascot from "@/assets/mascot-teal-cut.png";
 
 const links = [["Platform","platform"],["Workflow","workflow"],["Slack","slack"],["Projects","projects"],["Finance","billing"],["Intelligence","dashboards"]] as const;
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <a href="#top" className="logo flex items-center gap-2 font-bold tracking-tight text-foreground">
-      <img src={brandLogo} alt="" width={640} height={433} className="h-9 w-auto shrink-0 rounded-lg sm:h-11" />
+    <a href="#top" className="logo flex items-center gap-2.5 font-bold tracking-tight text-foreground">
+      <img
+        src="/hrlogo.png"
+        alt="Eazisols"
+        width={40}
+        height={40}
+        className="h-9 w-9 shrink-0 rounded-lg sm:h-10 sm:w-10"
+      />
       <span className={cn("whitespace-nowrap", compact && "max-sm:sr-only")}>Eazisols Workspace</span>
     </a>
   );
