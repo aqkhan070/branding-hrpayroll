@@ -4,6 +4,7 @@ import {
   ArrowDown, ArrowRight, Bell, Bot, Building2, CalendarDays, Check, ClipboardCheck, Clock, Code2, Database, FileSpreadsheet,
   FileText, Fingerprint, Globe, KeyRound, Layers, Lock, MessageSquare, Receipt, RotateCcw, ScrollText, Server, Shield, Timer, Trash2, Users, Wallet, X, Zap,
 } from "lucide-react";
+import { Logo } from "./hero";
 import { card, Clouds, CountUp, Eyebrow, Pill, Reveal, SectionHead } from "./primitives";
 import { cn } from "@/lib/utils";
 import mascot from "@/assets/mascot-teal-cut.png";
@@ -454,9 +455,9 @@ export function Closing() {
         </Reveal>
       </section>
       <footer className="border-t border-border">
-        <div className={cn(wrap, "flex flex-col justify-between gap-2 py-8 text-sm text-muted-foreground sm:flex-row")}>
-          <p>© 2026 Eazisols · Eazisols Workspace</p>
-          
+        <div className={cn(wrap, "flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center")}>
+          <Logo />
+          <p className="text-sm text-muted-foreground">© 2026 Eazisols · Eazisols Workspace</p>
         </div>
       </footer>
     </>

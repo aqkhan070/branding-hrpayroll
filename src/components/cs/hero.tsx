@@ -6,15 +6,16 @@ import {
 } from "lucide-react";
 import { Clouds, Eyebrow, Pill } from "./primitives";
 import { cn } from "@/lib/utils";
+import brandLogo from "@/assets/brand-logo.webp";
 import mascot from "@/assets/mascot-teal-cut.png";
 
 const links = [["Platform","platform"],["Workflow","workflow"],["Slack","slack"],["Projects","projects"],["Finance","billing"],["Intelligence","dashboards"]] as const;
 
-export function Logo() {
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <a href="#top" className="logo flex items-center gap-2 font-bold tracking-tight text-foreground">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground font-extrabold">E</span>
-      Eazisols Workspace
+      <img src={brandLogo} alt="" width={640} height={433} className="h-9 w-auto shrink-0 rounded-lg sm:h-11" />
+      <span className={cn("whitespace-nowrap", compact && "max-sm:sr-only")}>Eazisols Workspace</span>
     </a>
   );
 }
@@ -27,7 +28,7 @@ export function Nav() {
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", solid ? "border-b border-border bg-card/80 backdrop-blur-xl" : "bg-transparent [&_.navtxt]:text-ink-foreground/80 [&_.logo]:text-ink-foreground")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Logo />
+        <Logo compact />
         <nav className="hidden items-center gap-5 md:flex">
           {links.map(([l, id]) => (
             <a key={l} href={`#${id}`} className="navtxt text-sm font-medium text-foreground/75 transition hover:text-foreground">{l}</a>
